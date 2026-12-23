@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonardo Mauricio Tourn, arquitectura</title>
+<meta name="claude:search" content="Portafolio web de arquitectura con diez proyectos, filtros, fichas con planos ampliables y contacto. La portada muestra un hospital detrás de una piel de lamas que se abre.">
+<meta name="description" content="Portafolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Equipamiento, vivienda y proyecto urbano.">
+<meta property="og:title" content="Leonardo Mauricio Tourn, arquitectura">
+<meta property="og:description" content="Equipamiento, vivienda y proyecto urbano. Santa Fe, Argentina.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3A2417">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233A2417' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23E9B872' stroke-width='3' d='M5 8h22M5 16h22M5 24h22'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="#">Mauricio Tourn</a>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#perfil">Perfil</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1"></main>
+<dialog class="visor" aria-label="Imagen ampliada">
+  <div class="visor-barra">
+    <p class="visor-texto"></p>
+    <button type="button" data-visor="zoom">Acercar</button>
+    <button type="button" data-visor="cerrar">Cerrar</button>
+  </div>
+  <div class="visor-lienzo" tabindex="0"><img alt=""></div>
+</dialog>
+<noscript><p style="padding:2rem">Esta página necesita JavaScript. Podés escribir a tournmauricio@gmail.com.</p></noscript>
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
