@@ -1,41 +1,101 @@
-<!doctype html>
-<html lang="es-AR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leonardo Mauricio Tourn, arquitectura</title>
-<meta name="claude:search" content="Portafolio web de arquitectura con diez proyectos, filtros, fichas con planos ampliables y contacto. La portada muestra un hospital detrás de una piel de lamas que se abre.">
-<meta name="description" content="Portafolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Equipamiento, vivienda y proyecto urbano.">
-<meta property="og:title" content="Leonardo Mauricio Tourn, arquitectura">
-<meta property="og:description" content="Equipamiento, vivienda y proyecto urbano. Santa Fe, Argentina.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#3A2417">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233A2417' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23E9B872' stroke-width='3' d='M5 8h22M5 16h22M5 24h22'/%3E%3C/svg%3E">
-<link rel="preload" href="fuentes/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-<a class="saltar" href="#contenido">Ir al contenido</a>
-<header class="barra">
-  <a class="marca" href="#">Mauricio Tourn</a>
-  <nav aria-label="Principal">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#perfil">Perfil</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-<main id="contenido" tabindex="-1"></main>
-<dialog class="visor" aria-label="Imagen ampliada">
-  <div class="visor-barra">
-    <p class="visor-texto"></p>
-    <button type="button" data-visor="zoom">Acercar</button>
-    <button type="button" data-visor="cerrar">Cerrar</button>
-  </div>
-  <div class="visor-lienzo" tabindex="0"><img alt=""></div>
-</dialog>
-<noscript><p style="padding:2rem">Esta página necesita JavaScript. Podés escribir a tournmauricio@gmail.com.</p></noscript>
-<script src="config.js"></script>
-<script src="datos.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Leonardo Mauricio Tourn, portfolio de arquitectura</title>
+<meta name="description" content="Portfolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Diez proyectos de salud, cultura, educación, vivienda y ciudad.">
+<meta property="og:title" content="Leonardo Mauricio Tourn, portfolio de arquitectura"><meta property="og:description" content="Diez proyectos de salud, cultura, educación, vivienda y ciudad."><meta property="og:type" content="website"><meta property="og:url" content="https://tournmauricio-gif.github.io/portafolio/"><meta property="og:image" content="https://tournmauricio-gif.github.io/portafolio/portada.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--fondo:#c9c9c7;--tinta:#161617;--acento:#8f4429}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+button,select{font:inherit;color:inherit;min-height:44px;background:none;border:0;cursor:pointer;padding:0 12px}
+nav a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+button:disabled{opacity:.3;cursor:default}
+#mesa{position:relative;background:linear-gradient(115deg,#dededc,#c4c4c2 55%,#aeaeac);display:grid;place-items:center;overflow:hidden;touch-action:pan-y;perspective:2600px}
+#libro{position:relative;width:calc(var(--l)*2);height:var(--l);transition:transform .7s ease}
+#libro.una{width:var(--l)}
+.cara,.hoja{position:absolute;top:0;width:var(--l);height:var(--l)}
+.cara{background:#fff}
+.cara img,.hoja img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+#izq{left:0;box-shadow:-3px 5px 0 -1px #f4f4f2,-4px 6px 0 -1px #a9a9a7,-6px 16px 34px #0006}#der{right:0;box-shadow:3px 5px 0 -1px #f4f4f2,4px 6px 0 -1px #a9a9a7,8px 16px 34px #0006}
+#izq::after,#der::after,.hoja>div::after{content:"";position:absolute;inset:0;pointer-events:none}
+#izq::after,.hoja>div:last-child::after{background:linear-gradient(270deg,#0000005c,#0000001f 4%,#0000000a 11%,#0000 22%)}
+#der::after,.hoja>div:first-child::after{background:linear-gradient(90deg,#00000052,#0000001a 4%,#ffffff14 9%,#0000 20%)}
+.una #der::after{display:none}
+.una #izq{display:none}
+.vacia{visibility:hidden}
+.hoja{right:0;transform-origin:left center;transform-style:preserve-3d;z-index:3}
+.hoja>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.hoja>div:last-child{transform:rotateY(180deg)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:4px 10px 10px}
+nav select{max-width:min(270px,58vw);border-bottom:1px solid #0006;background:var(--fondo)}
+#n{min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff}
+dialog>div{width:100%;height:100%;overflow:auto;cursor:zoom-out}
+dialog img{display:block;width:max(100vw,1500px);height:auto;margin:auto}
+dialog button{position:fixed;top:10px;right:16px;background:#fff;border:1px solid #0005}
+@media(max-width:600px){#n{min-width:70px}nav button{padding:0 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="mesa" aria-label="Libro"><div id="libro"><div class="cara" id="izq"></div><div class="cara" id="der"></div></div></main>
+<nav aria-label="Navegación del libro">
+<button id="ant">Anterior</button><span id="n" aria-live="polite"></span><button id="sig">Siguiente</button>
+<select id="ir" aria-label="Ir a un proyecto"></select><button id="zoom">Ampliar</button><a href="portfolio-tourn.pdf">PDF</a><a href="cv.pdf">CV</a>
+</nav>
+<dialog id="lupa" aria-label="Página ampliada"><div id="marco"></div><button id="cerrar">Cerrar</button></dialog>
+<script>
+{
+const T=78,$=i=>document.getElementById(i);
+const P=[[1,'Tapa'],[2,'Perfil'],[5,'Índice'],[6,'1. Ribera Viva'],[24,'2. Paseo hortícola'],[34,'3. Plano inclinado'],[46,'4. Pliegue'],[56,'5. Puente Negro'],[66,'Otros trabajos'],[68,'6. Corredor Aristóbulo'],[70,'7. CEB'],[72,'8. Vitalia Naturae'],[74,'9. Casa en seco'],[76,'10. Escuela Acería'],[78,'Contratapa']];
+const src=p=>`paginas/${String(p).padStart(2,'0')}.webp`;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let p=1,una=false,girando=false,zoomP=1;
+$('ir').innerHTML=P.map(([n,t])=>`<option value="${n}">${t}</option>`).join('');
+// en doble página: portada sola a la derecha; pares a la izquierda, impares a la derecha
+const par=x=>x%2?x-1:x;
+const img=x=>x>=1&&x<=T?`<img src="${src(x)}" alt="Página ${x}" draggable="false">`:'';
+function pon(el,x){el.innerHTML=img(x);el.classList.toggle('vacia',!(x>=1&&x<=T))}
+function centra(b){$('libro').style.transform=una?'':b===0?'translateX(-25%)':b===T?'translateX(25%)':''}
+function pinta(){
+  if(una)pon($('der'),p);else{const b=par(p);pon($('izq'),b);pon($('der'),b+1);centra(b)}
+  if(una)centra();
+  const b=par(p);$('n').textContent=una||b===0||b===T?`${p} de ${T}`:`${b}–${b+1} de ${T}`;
+  $('ant').disabled=p<=1;$('sig').disabled=una?p>=T:par(p)>=T;
+  $('ir').value=P.filter(x=>x[0]<=(una?p:par(p)+1)).pop()[0];
+  for(let i=p-3;i<=p+5;i++)if(i>=1&&i<=T)new Image().src=src(i);
+  try{history.replaceState(null,'','#pagina-'+p)}catch{}
+}
+async function listo(l){await Promise.all([...l.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))}
+async function va(x){
+  x=Math.max(1,Math.min(T,x));if(girando)return;
+  if(una){p=x;pinta();return}
+  const a=par(p),b=par(x);if(a===b)return;
+  if(quieto){p=x;pinta();return}
+  girando=true;const ad=b>a,h=document.createElement('div');h.className='hoja';
+  h.innerHTML=ad?`<div>${img(a+1)}</div><div>${img(b)}</div>`:`<div>${img(b+1)}</div><div>${img(a)}</div>`;
+  await listo(h);
+  h.style.transform=ad?'rotateY(0)':'rotateY(-180deg)';$('libro').append(h);
+  if(ad)pon($('der'),b+1);else pon($('izq'),b);
+  centra(b);
+  const an=h.animate([{transform:ad?'rotateY(0deg)':'rotateY(-180deg)'},{transform:ad?'rotateY(-180deg)':'rotateY(0deg)'}],{duration:700,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+  await an.finished.catch(()=>{});
+  p=b||1;pinta();await listo($('libro'));h.remove();girando=false;
+}
+const sig=()=>va(una?p+1:par(p)+2),ant=()=>va(una?p-1:par(p)-2);
+function mide(){const m=$('mesa'),w=m.clientWidth,h=m.clientHeight;una=w<h*1.25;const l=Math.floor(una?Math.min(w-16,h-16):Math.min((w-32)/2,h-28));$('libro').style.setProperty('--l',Math.max(120,l)+'px');$('libro').classList.toggle('una',una);if(!girando)pinta()}
+$('sig').onclick=sig;$('ant').onclick=ant;$('ir').onchange=e=>va(+e.target.value);
+addEventListener('keydown',e=>{if($('lupa').open||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='PageDown')sig();if(e.key==='ArrowLeft'||e.key==='PageUp')ant();if(e.key==='Home')va(1);if(e.key==='End')va(T)});
+let x0=null,mov=0;
+$('mesa').addEventListener('pointerdown',e=>{x0=e.clientX;mov=0});
+$('mesa').addEventListener('pointerup',e=>{if(x0===null)return;mov=e.clientX-x0;x0=null;
+  if(Math.abs(mov)>45)return mov<0?sig():ant();
+  if(Math.abs(mov)<6){const r=$('mesa').getBoundingClientRect();e.clientX>r.left+r.width/2?sig():ant()}});
+$('mesa').addEventListener('pointercancel',()=>x0=null);
+$('zoom').onclick=()=>{const b=par(p),l=una||b===0?[p]:[b,b+1].filter(x=>x<=T);$('marco').innerHTML=l.map(img).join('');$('lupa').showModal();$('marco').scrollTo(0,0)};
+$('cerrar').onclick=()=>$('lupa').close();$('marco').onclick=()=>$('lupa').close();
+const lee=()=>{const m=/^#pagina-(\d+)$/.exec(location.hash);return m?Math.max(1,Math.min(T,+m[1])):1};
+p=lee();addEventListener('hashchange',()=>va(lee()));
+const ojo=new ResizeObserver(mide);ojo.observe($('mesa'));mide();
+}
+</script></body></html>
