@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Leonardo Mauricio Tourn, portfolio de arquitectura</title>
-<meta name="description" content="Portfolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Diez proyectos de salud, cultura, educación, vivienda y ciudad.">
-<meta property="og:title" content="Leonardo Mauricio Tourn, portfolio de arquitectura"><meta property="og:description" content="Diez proyectos de salud, cultura, educación, vivienda y ciudad."><meta property="og:type" content="website"><meta property="og:url" content="https://tournmauricio-gif.github.io/portafolio/"><meta property="og:image" content="https://tournmauricio-gif.github.io/portafolio/portada.jpg">
+<html lang="es"><head><meta charset="utf-8"><title>Leonardo Mauricio Tourn, portafolio de arquitectura</title>
+<meta name="description" content="Portafolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Diez proyectos de salud, cultura, educación, vivienda y ciudad.">
+<meta property="og:title" content="Leonardo Mauricio Tourn, portafolio de arquitectura"><meta property="og:description" content="Diez proyectos de salud, cultura, educación, vivienda y ciudad."><meta property="og:type" content="website"><meta property="og:url" content="https://tournmauricio-gif.github.io/portafolio/"><meta property="og:image" content="https://tournmauricio-gif.github.io/portafolio/portada.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--fondo:#c9c9c7;--tinta:#161617;--acento:#8f4429}
+:root{color-scheme:light;--fondo:#f1f0ef;--tinta:#161617;--acento:#97514a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -12,16 +12,16 @@ button,select{font:inherit;color:inherit;min-height:44px;background:none;border:
 nav a{color:inherit;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
 button:disabled{opacity:.3;cursor:default}
-#mesa{position:relative;background:linear-gradient(115deg,#dededc,#c4c4c2 55%,#aeaeac);display:grid;place-items:center;overflow:hidden;touch-action:pan-y;perspective:2600px}
+#mesa{position:relative;background:linear-gradient(115deg,#fafafa,#efeeed 60%,#e2e0df);display:grid;place-items:center;overflow:hidden;touch-action:pan-y;perspective:2600px}
 #libro{position:relative;width:calc(var(--l)*2);height:var(--l);transition:transform .7s ease}
 #libro.una{width:var(--l)}
 .cara,.hoja{position:absolute;top:0;width:var(--l);height:var(--l)}
 .cara{background:#fff}
 .cara img,.hoja img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
-#izq{left:0;box-shadow:-3px 5px 0 -1px #f4f4f2,-4px 6px 0 -1px #a9a9a7,-6px 16px 34px #0006}#der{right:0;box-shadow:3px 5px 0 -1px #f4f4f2,4px 6px 0 -1px #a9a9a7,8px 16px 34px #0006}
+#izq{left:0;box-shadow:-3px 5px 0 -1px #f4f4f2,-4px 6px 0 -1px #a9a9a7,-6px 16px 34px #0003}#der{right:0;box-shadow:3px 5px 0 -1px #f4f4f2,4px 6px 0 -1px #a9a9a7,8px 16px 34px #0003}
 #izq::after,#der::after,.hoja>div::after{content:"";position:absolute;inset:0;pointer-events:none}
-#izq::after,.hoja>div:last-child::after{background:linear-gradient(270deg,#0000005c,#0000001f 4%,#0000000a 11%,#0000 22%)}
-#der::after,.hoja>div:first-child::after{background:linear-gradient(90deg,#00000052,#0000001a 4%,#ffffff14 9%,#0000 20%)}
+#izq::after,.hoja>div:last-child::after{background:linear-gradient(270deg,#00000038,#00000014 4%,#0000000a 11%,#0000 22%)}
+#der::after,.hoja>div:first-child::after{background:linear-gradient(90deg,#00000030,#00000010 4%,#ffffff14 9%,#0000 20%)}
 .una #der::after{display:none}
 .una #izq{display:none}
 .vacia{visibility:hidden}
@@ -46,8 +46,8 @@ dialog button{position:fixed;top:10px;right:16px;background:#fff;border:1px soli
 <dialog id="lupa" aria-label="Página ampliada"><div id="marco"></div><button id="cerrar">Cerrar</button></dialog>
 <script>
 {
-const T=78,$=i=>document.getElementById(i);
-const P=[[1,'Tapa'],[2,'Perfil'],[5,'Índice'],[6,'1. Ribera Viva'],[24,'2. Paseo hortícola'],[34,'3. Plano inclinado'],[46,'4. Pliegue'],[56,'5. Puente Negro'],[66,'Otros trabajos'],[68,'6. Corredor Aristóbulo'],[70,'7. CEB'],[72,'8. Vitalia Naturae'],[74,'9. Casa en seco'],[76,'10. Escuela Acería'],[78,'Contratapa']];
+const T=110,$=i=>document.getElementById(i);
+const P=[[1, "Tapa"], [2, "Perfil"], [4, "Contenido"], [6, "Hospital Ribera Viva"], [28, "Paseo hortícola"], [38, "Plano inclinado"], [52, "Pliegue"], [64, "Puente Negro"], [76, "Corredor Aristóbulo"], [84, "CEB"], [90, "Vitalia Naturae"], [96, "Casa en seco"], [104, "Escuela Acería"], [110, "Contratapa"]];
 const src=p=>`paginas/${String(p).padStart(2,'0')}.webp`;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let p=1,una=false,girando=false,zoomP=1;
