@@ -46,8 +46,8 @@ dialog button{position:fixed;top:10px;right:16px;background:#fff;border:1px soli
 <dialog id="lupa" aria-label="Página ampliada"><div id="marco"></div><button id="cerrar">Cerrar</button></dialog>
 <script>
 {
-const T=138,$=i=>document.getElementById(i);
-const P=[[1, "Tapa"], [2, "Perfil"], [4, "Contenido"], [6, "Hospital Ribera Viva"], [30, "Paseo hortícola"], [42, "Plano inclinado"], [60, "Pliegue"], [74, "Puente Negro"], [90, "Corredor Aristóbulo"], [100, "CEB"], [110, "Vitalia Naturae"], [120, "Casa en seco"], [130, "Escuela Acería"], [138, "Contratapa"]];
+const T=144,$=i=>document.getElementById(i);
+const P=[[1, "Tapa"], [2, "Perfil"], [4, "Contenido"], [6, "Hospital Ribera Viva"], [30, "Paseo hortícola"], [42, "Plano inclinado"], [64, "Pliegue"], [80, "Puente Negro"], [96, "Corredor Aristóbulo"], [106, "CEB"], [116, "Vitalia Naturae"], [126, "Casa en seco"], [136, "Escuela Acería"], [144, "Contratapa"]];
 const src=p=>`paginas/${String(p).padStart(2,'0')}.webp`;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let p=1,una=false,girando=false,zoomP=1;
