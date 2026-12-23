@@ -7,4 +7,4 @@ Libro digital para hojear: https://tournmauricio-gif.github.io/portafolio/
 - `portfolio-tourn.pdf`: el libro en PDF.
 - `cv.pdf`: el currículum.
 
-La web anterior, conectada a una planilla de Google, quedó guardada en la etiqueta `web-anterior`.
+La web anterior, conectada a una planilla de Google, está en el historial: commit 1409410.
