@@ -3,7 +3,7 @@
 <meta name="description" content="Portafolio de arquitectura de Leonardo Mauricio Tourn, Santa Fe, Argentina. Diez proyectos de salud, cultura, educación, vivienda y ciudad.">
 <meta property="og:title" content="Leonardo Mauricio Tourn, portafolio de arquitectura"><meta property="og:description" content="Diez proyectos de salud, cultura, educación, vivienda y ciudad."><meta property="og:type" content="website"><meta property="og:url" content="https://tournmauricio-gif.github.io/portafolio/"><meta property="og:image" content="https://tournmauricio-gif.github.io/portafolio/portada.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>if(innerWidth<=760||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))location.replace("celu.html")</script>
+<script>if(innerWidth<=760||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600))location.replace("celu.html?v=2612240059")</script>
 <style>
 :root{color-scheme:light;--fondo:#f1f0ef;--tinta:#161617;--acento:#97514a}
 *{box-sizing:border-box;min-width:0}
@@ -44,13 +44,13 @@ nav select{max-width:min(270px,58vw);border-bottom:1px solid #0006;background:va
 <main id="mesa" aria-label="Libro"><div id="vista"><div id="libro"><div class="cara" id="izq"></div><div class="cara" id="der"></div></div></div><button class="paso" id="pi" aria-label="Página anterior">‹</button><button class="paso" id="pd" aria-label="Página siguiente">›</button><div id="pista"></div></main>
 <nav aria-label="Navegación del libro">
 <button id="ant">Anterior</button><span id="n" aria-live="polite"></span><button id="sig">Siguiente</button>
-<select id="ir" aria-label="Ir a un proyecto"></select><span class="lupas"><button id="menos" aria-label="Alejar">−</button><button id="pz" aria-label="Ver la página entera">100%</button><button id="mas" aria-label="Acercar">+</button></span><a href="portfolio-tourn.pdf">PDF</a><a href="cv.pdf">CV</a>
+<select id="ir" aria-label="Ir a un proyecto"></select><span class="lupas"><button id="menos" aria-label="Alejar">−</button><button id="pz" aria-label="Ver la página entera">100%</button><button id="mas" aria-label="Acercar">+</button></span><a href="portfolio-tourn.pdf?v=2612240059">PDF</a><a href="cv.pdf">CV</a>
 </nav>
 <script>
 {
 const T=20,$=i=>document.getElementById(i);
 const P=[[1, "Tapa"], [2, "Perfil"], [3, "Escuela Acería"], [4, "Puente Negro"], [6, "CEB"], [8, "Vitalia Naturae"], [10, "Pliegue"], [12, "Plano inclinado"], [14, "Corredor Aristóbulo"], [15, "Casa en seco"], [16, "Hospital Ribera Viva"], [18, "Paseo hortícola"], [20, "Contratapa"]];
-const src=p=>`paginas/${String(p).padStart(2,'0')}.webp`;
+const src=p=>`paginas/${String(p).padStart(2,'0')}.webp?v=2612240059`;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let p=1,una=false,girando=false,s=1,tx=0,ty=0;
 $('ir').innerHTML=P.map(([n,t])=>`<option value="${n}">${t}</option>`).join('');
